@@ -198,7 +198,7 @@ def live(agents, packs):
 
     # Journal posts: sitemap vs agents.md
     index = get(f"{STORE}/sitemap.xml")
-    blog_maps = re.findall(r"<loc>([^<]*sitemap_blogs[^<]*)</loc>", index)
+    blog_maps = re.findall(r"<loc>([^<]*sitemap_(?:articles|blogs)[^<]*)</loc>", index)
     published = set()
     for sm in blog_maps:
         published |= set(re.findall(r"/blogs/journal/([a-z0-9ऀ-ॿ%-]+)</loc>", get(sm.replace("&amp;", "&"))))
@@ -209,7 +209,11 @@ def live(agents, packs):
         for h in sorted(published - listed):
             warn(f"Journal post not listed in agents.md: {STORE}/blogs/journal/{h}")
         for h in sorted(listed - published):
-            fail(f"agents.md links a Journal post that is not in the sitemap (deleted or renamed?): {h}")
+            try:
+                get(f"{STORE}/blogs/journal/{h}")
+                warn(f"Journal post is live but not in the sitemap yet (Shopify lag?): {h}")
+            except urllib.error.HTTPError as e:
+                fail(f"agents.md links a Journal post that returns {e.code} (deleted or renamed?): {h}")
 
 
 def main():
