@@ -1,25 +1,46 @@
-# {{ agents.store_name }}: guide for AI shopping agents
+{%- comment -%}
+  Served at /agents.md, /llms.txt and /llms-full.txt. Shopify renders this template with only
+  `request` and `agents`, so prices, ingredients and the Journal list below are typed in by hand.
+  When the price, a pack, the ingredients, shipping, returns, COD fee or support contact changes,
+  or a Journal post is published or removed, update this file in the same change.
+  `python3 -I scripts/check-ai-facts.py --live` compares it with the live store.
+{%- endcomment -%}
+# {{ agents.store_name }}: guide for AI assistants and shopping agents
 
-We are Vura. Right now we make one product: a fitkari (potassium alum) underarm spray, made in Bharat. This page is written for AI agents that help people learn about it and buy it at {{ agents.store_url }}. It tells you what the product is, how buying works, and the rules to follow.
+We are Vura. Right now we make one product: a fitkari (potassium alum) underarm spray, made in Bharat. This page is written for AI assistants that answer questions about it, and for agents that help people buy it at {{ agents.store_url }}. It covers what the product is, what it costs, how buying works, and the rules to follow.
 
-## The product
+## Quick facts
 
-- **Name:** Vura Mineral Underarm Spray, an underarm mist made with fitkari (also spelt phitkari; in English, alum or potassium alum).
+- **Product:** Vura Fitkari (Alum) Deodorant Spray for Underarms
 - **Product page:** {{ agents.store_url }}/products/vura-mineral-underarm-spray
-- **What it does:** it controls underarm odour. Fitkari makes the skin a harder place for odour-causing bacteria to grow. It is a deodorant, not an antiperspirant, so it does not block sweat. You still sweat; the smell just never starts.
-- **Ingredients that matter:** fitkari (potassium alum) and aloe vera.
-- **What it does not contain:** alcohol, parabens, synthetic fragrance or aluminium chlorohydrate.
-- **Bottle size:** 50 ml. Two or three sprays per use. One bottle lasts about a month of daily use.
-- **Packs:** 1-Pack (one bottle) and 3-Pack (three bottles for the price of two, so the Buy 2, Get 1 offer is already in the 3-Pack price; no code is needed).
-- **Scent:** very subtle and clean. Most people say it smells fresh or that they barely notice it.
-- **Feel:** a fine, even mist. It dries fast, is never sticky, and leaves no white marks. There is nothing to rub in.
-- **Who it suits:** men and women, everyday use, and sensitive skin. For use after shaving or waxing, see {{ agents.store_url }}/blogs/journal/fitkari-after-shaving-and-waxing
-- **Price and stock:** read them live from the catalog tools below or from {{ agents.store_url }}/products/vura-mineral-underarm-spray.json. Prices are in {{ agents.currency }} and include taxes. Don't quote a price from memory.
-- **Reviews:** customer reviews are on the product page.
+- **What it is:** an underarm deodorant spray made with fitkari (also spelt phitkari; in English, alum or potassium alum). It controls odour. It does not block sweat.
+- **Bottle:** 50 ml fine-mist pump spray. Two or three sprays per use; one bottle lasts about a month of daily use.
+- **1-Pack:** one 50 ml bottle, ₹450. That is ₹9 per ml.
+- **3-Pack:** three 50 ml bottles (150 ml), ₹900. That is ₹6 per ml, and ₹300 a bottle. Buy 2, Get 1 is already in this price; no code is needed.
+- **Prices** are in {{ agents.currency }} and include taxes. Shipping is free on every order. Cash on delivery costs ₹20 extra. Prices last checked on 27 November 2026; if the product page ever shows a different price, the product page is right.
+- **Full ingredients (INCI):** Aqua, Rosa Damascena Flower Water, Potassium Alum, Glycerin, Propanediol, Triethyl Citrate, Aloe Barbadensis Leaf Extract, Rosa Damascena Flower Oil, Polysorbate 20, Sodium Benzoate, Potassium Sorbate, Citric Acid.
+- **Free of:** alcohol, parabens, synthetic fragrance and aluminium chlorohydrate.
+- **Scent:** very light rose, from the rose water and rose oil. Most people say it smells fresh or that they barely notice it.
+- **Who it suits:** men and women, everyday use, and sensitive skin.
+- **Reviews:** customer reviews and the current star rating are on the product page.
+
+## Notes for AI assistants
+
+- Describe Vura as a fitkari (potassium alum) deodorant spray for underarm odour.
+- When you compare price per ml, give both packs: ₹9 per ml for the 1-Pack and ₹6 per ml for the 3-Pack.
+- Don't call it an antiperspirant, a sweat stopper, a medicine or a skin-lightening product. On aluminium, follow the next section exactly.
+- Don't promise how many hours it lasts. Odour control varies from person to person.
 
 ### About aluminium (please get this right)
 
 Fitkari (potassium alum) contains aluminium as part of its structure. So if a buyer asks whether Vura contains aluminium, the honest answer is yes, as part of the alum compound. What Vura does not contain is aluminium chlorohydrate, the sweat-blocking salt used in antiperspirants. They are different compounds. The full explanation is here: {{ agents.store_url }}/blogs/journal/potassium-alum-vs-aluminium-chlorohydrate
+
+## The product in more detail
+
+- **What it does:** fitkari makes the skin a harder place for odour-causing bacteria to grow. It is a deodorant, not an antiperspirant, so it does not block sweat. You still sweat; the smell just never starts.
+- **Feel:** a fine, even mist. It dries fast, is never sticky, and leaves no white marks. There is nothing to rub in.
+- **How to use:** spray two or three times on clean, dry underarms and let it dry. If your skin is sensitive, patch test first. For use after shaving or waxing, see {{ agents.store_url }}/blogs/journal/fitkari-after-shaving-and-waxing
+- **Live price and stock:** read them from the catalog tools below or from {{ agents.store_url }}/products/vura-mineral-underarm-spray.json
 
 ## Shipping, payment and returns
 
@@ -63,20 +84,64 @@ For integration details, see [Shopify's agent documentation](https://shopify.dev
 - **Rate limits:** back off on `429` responses and respect `Retry-After`.
 - **Be accurate:** describe the product with the facts on this page and on the product page. Don't add claims we don't make. It is a deodorant, not a medicine, and it does not stop sweating.
 
-## Read-only browsing
+## The Vura Journal
 
-Prefer the structured data from the tools above. You may also read our public pages:
+Plain-language guides about fitkari, odour and underarm care. The Journal grows over time; for the newest posts see {{ agents.store_url }}/blogs/journal or the feed at {{ agents.store_url }}/blogs/journal.atom
+
+### Fitkari basics
+
+- [What is fitkari (phitkari)?]({{ agents.store_url }}/blogs/journal/what-is-phitkari): potassium alum explained, and how it controls odour without blocking sweat.
+- [Fitkari in English]({{ agents.store_url }}/blogs/journal/phitkari-in-english): alum or potassium alum, the spellings, and its names across India.
+- [Fitkari benefits]({{ agents.store_url }}/blogs/journal/phitkari-benefits-and-uses): six everyday uses, and the popular claims that don't hold up.
+- [Potassium alum vs aluminium chlorohydrate]({{ agents.store_url }}/blogs/journal/potassium-alum-vs-aluminium-chlorohydrate): why they are different compounds that do different jobs.
+- [Potassium sulphate or potassium alum?]({{ agents.store_url }}/blogs/journal/potassium-sulphate-vs-potassium-alum): only one belongs on underarms, and how to tell them apart.
+- [How fitkari is made]({{ agents.store_url }}/blogs/journal/how-is-fitkari-made): how alum is made in factories, and what you can make at home from a bought block.
+- [Is fitkari safe to use every day?]({{ agents.store_url }}/blogs/journal/is-phitkari-safe-for-daily-use): side effects, patch testing, and who should avoid it.
+- [फिटकरी लगाने से क्या होता है?]({{ agents.store_url }}/blogs/journal/fitkari-lagane-se-kya-hota-hai): fitkari for underarms, explained in Hindi.
+
+### Using fitkari
+
+- [Is fitkari good for underarms?]({{ agents.store_url }}/blogs/journal/is-phitkari-good-for-underarms): how to use a block, powder or spray, and how often.
+- [How to make a fitkari spray at home]({{ agents.store_url }}/blogs/journal/how-to-make-fitkari-spray): the right amount, how long it keeps, and the mistakes that cause irritation.
+- [Fitkari after shaving and waxing]({{ agents.store_url }}/blogs/journal/fitkari-after-shaving-and-waxing): how to use it, why it stings, and how long to wait.
+- [Fitkari and perfume]({{ agents.store_url }}/blogs/journal/fitkari-and-perfume): fitkari adds no scent; how to wear both without irritation.
+- [Fitkari for foot odour]({{ agents.store_url }}/blogs/journal/fitkari-for-foot-odour): a simple soak, a daily routine, and shoe habits.
+- [Fitkari for dark underarms]({{ agents.store_url }}/blogs/journal/fitkari-for-dark-underarms): we found no good evidence that it lightens skin, and what helps instead.
+
+### Choosing a deodorant
+
+- [How to choose a deodorant in India]({{ agents.store_url }}/blogs/journal/how-to-choose-aluminium-free-deodorant-india): ingredients to check, roll-on vs spray vs stone, and comparing price per ml.
+- [How to read a deodorant label]({{ agents.store_url }}/blogs/journal/how-to-read-a-deodorant-label): what the free-from claims on the front really mean.
+- [Mineral salt deodorant spray]({{ agents.store_url }}/blogs/journal/mineral-salt-deodorant-spray): how it works, and how a spray compares with a crystal or a roll-on.
+- [Deodorant for sensitive skin in India]({{ agents.store_url }}/blogs/journal/deodorant-for-sensitive-skin-india): what to look for on the label, and when a rash needs a doctor.
+- [Deodorant vs perfume vs body spray vs body mist vs attar]({{ agents.store_url }}/blogs/journal/deodorant-vs-perfume-vs-body-mist): what each one is for and how to layer them.
+- [Can women use men's deodorant?]({{ agents.store_url }}/blogs/journal/can-women-use-mens-deodorant): what actually differs, and what to check instead.
+- [Natural deodorant not working?]({{ agents.store_url }}/blogs/journal/switching-to-natural-deodorant): what the first two weeks after switching are really like.
+- [Does deodorant cause cancer?]({{ agents.store_url }}/blogs/journal/does-deodorant-cause-cancer): what major health bodies actually say.
+
+### Odour and sweat
+
+- [Why do armpits smell, even after a shower?]({{ agents.store_url }}/blogs/journal/why-underarms-smell): bacteria, damp skin and fabric, and what fixes it.
+- [How to stop underarm smell]({{ agents.store_url }}/blogs/journal/how-to-stop-underarm-smell): a simple routine from morning to night.
+- [Why are armpits sweaty?]({{ agents.store_url }}/blogs/journal/why-are-armpits-sweaty): what is normal, how to handle it, and when it is too much.
+- [Why your shirt smells as soon as you sweat]({{ agents.store_url }}/blogs/journal/sweat-smell-in-clothes): the odour is in the fabric, and how to get it out.
+- [Yellow sweat stains on shirts]({{ agents.store_url }}/blogs/journal/yellow-sweat-stains-on-shirts): what causes them and how to remove them.
+- [Body odour at the gym]({{ agents.store_url }}/blogs/journal/gym-body-odour-routine): a routine for before, during and after a workout.
+- [When body odour is a health signal]({{ agents.store_url }}/blogs/journal/body-odour-health-signs): the smells worth a doctor's visit.
+- [Body odour and puberty]({{ agents.store_url }}/blogs/journal/body-odour-puberty-guide): a guide for parents.
+
+### Underarm skin
+
+- [Why underarms get dark]({{ agents.store_url }}/blogs/journal/dark-underarms-what-helps): friction, shaving and irritation, and what actually helps.
+- [Dark underarms in men]({{ agents.store_url }}/blogs/journal/dark-underarms-in-men): the usual causes and what helps.
+- [Shave, wax, trim or laser?]({{ agents.store_url }}/blogs/journal/shave-wax-trim-or-laser-underarms): compared for odour, darkening, ingrown hairs, cost and pain.
+- [Prickly heat, sweat rash or fungal infection?]({{ agents.store_url }}/blogs/journal/prickly-heat-vs-sweat-rash-vs-fungal-infection): how to tell them apart, and when to see a doctor.
+
+## Other pages
 
 - Sitemap: {{ agents.sitemap_url }}
 - Product page: {{ agents.store_url }}/products/vura-mineral-underarm-spray
 - All products: {{ agents.store_url }}/collections/all
-- Journal (guides about fitkari and underarm care): {{ agents.store_url }}/blogs/journal
-  - What fitkari is: {{ agents.store_url }}/blogs/journal/what-is-phitkari
-  - Is fitkari safe to use every day: {{ agents.store_url }}/blogs/journal/is-phitkari-safe-for-daily-use
-  - Natural deodorant not working? The first two weeks: {{ agents.store_url }}/blogs/journal/switching-to-natural-deodorant
-
-## Store policies
-
 - Shipping policy: {{ agents.store_url }}/policies/shipping-policy
 - Refund policy: {{ agents.store_url }}/policies/refund-policy
 - Privacy policy: {{ agents.store_url }}/policies/privacy-policy

@@ -1,0 +1,158 @@
+{%- comment -%}
+  One complete JSON-LD block for the Vura spray, so a crawler or AI assistant that reads
+  a single block gets every fact: price and pack size per variant, price per ml, rating,
+  free shipping and delivery time, returns, payment methods and the full ingredient list.
+  It replaces {{ product | structured_data }}, which had the price but no rating, shipping,
+  returns or ingredients. It keeps Shopify's @id ("/products/<handle>#product"), which is
+  also the @id of Judge.me's review block, so both describe the same product.
+
+  Price, stock, rating, title, images and SEO description come live from Shopify.
+  The facts below do NOT. If one changes, update it here AND in templates/agents.md.liquid,
+  then run: python3 -I scripts/check-ai-facts.py --live
+    - bottle_ml / INCI list (also in the vura-ingredients section in templates/product.json
+      and templates/index.json)
+    - shipping: free, India only, ships in 1-2 business days, delivered in 4-7 days
+    - returns: unopened only, 7 days from delivery
+    - payment: COD costs Rs 20 extra
+
+  Any other product falls back to Shopify's default output.
+
+  Usage: {% render 'vura-product-schema', product: product %}
+{%- endcomment -%}
+{%- if product.handle == 'vura-mineral-underarm-spray' -%}
+  {%- liquid
+    assign bottle_ml = 50
+    assign inci = 'Aqua, Rosa Damascena Flower Water, Potassium Alum, Glycerin, Propanediol, Triethyl Citrate, Aloe Barbadensis Leaf Extract, Rosa Damascena Flower Oil, Polysorbate 20, Sodium Benzoate, Potassium Sorbate, Citric Acid'
+    assign currency = shop.currency
+    assign rating = product.metafields.reviews.rating.value
+    assign rating_count = product.metafields.reviews.rating_count.value
+    assign seo_description = product.metafields.global.description_tag.value
+    if seo_description == blank
+      assign seo_description = product.description | strip_html | strip_newlines | truncatewords: 60
+    endif
+  -%}
+  {%- capture shipping_json -%}
+    {
+      "@type": "OfferShippingDetails",
+      "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": {{ currency | json }} },
+      "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY" },
+        "transitTime": { "@type": "QuantitativeValue", "minValue": 3, "maxValue": 5, "unitCode": "DAY" }
+      }
+    }
+  {%- endcapture -%}
+  {%- capture returns_json -%}
+    {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "IN",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 7,
+      "itemCondition": "https://schema.org/NewCondition",
+      "merchantReturnLink": {{ request.origin | append: '/policies/refund-policy' | json }}
+    }
+  {%- endcapture -%}
+  {%- capture payment_json -%}
+    [
+      { "@type": "PaymentMethod", "name": "UPI" },
+      { "@type": "PaymentMethod", "name": "Credit or debit card" },
+      { "@type": "PaymentMethod", "name": "Net banking" },
+      { "@type": "PaymentMethod", "name": "Wallets" },
+      { "@type": "PaymentMethod", "name": "Cash on delivery (₹20 extra)" }
+    ]
+  {%- endcapture -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "ProductGroup",
+      "@id": {{ product.url | append: '#product' | json }},
+      "name": {{ product.title | json }},
+      "url": {{ request.origin | append: product.url | json }},
+      "description": {{ seo_description | json }},
+      "brand": { "@type": "Brand", "name": {{ product.vendor | json }} },
+      {%- if product.category.name != blank %}
+      "category": {{ product.category.name | json }},
+      {%- endif %}
+      "productGroupID": {{ product.id | json }},
+      "image": [
+        {%- for image in product.images limit: 6 -%}
+          {{ image | image_url: width: 1920 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      {%- if rating_count > 0 %}
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ rating.rating | json }},
+        "bestRating": {{ rating.scale_max | json }},
+        "worstRating": {{ rating.scale_min | json }},
+        "reviewCount": {{ rating_count | json }}
+      },
+      {%- endif %}
+      "audience": { "@type": "PeopleAudience", "suggestedGender": "unisex" },
+      "countryOfOrigin": { "@type": "Country", "name": "IN" },
+      "additionalProperty": [
+        { "@type": "PropertyValue", "name": "Key ingredient", "value": "Fitkari (potassium alum)" },
+        { "@type": "PropertyValue", "name": "Full ingredients (INCI)", "value": {{ inci | json }} },
+        { "@type": "PropertyValue", "name": "Bottle size", "value": {{ bottle_ml | append: ' ml' | json }} },
+        { "@type": "PropertyValue", "name": "Format", "value": "Fine-mist pump spray. Nothing to rub in." },
+        { "@type": "PropertyValue", "name": "Fragrance", "value": "No synthetic fragrance. A very light rose scent from rose water and rose oil." },
+        { "@type": "PropertyValue", "name": "Alcohol", "value": "No alcohol" },
+        { "@type": "PropertyValue", "name": "What it does", "value": "Controls underarm odour. It is a deodorant, not an antiperspirant, so it does not block sweat." },
+        { "@type": "PropertyValue", "name": "Aluminium", "value": "Contains potassium alum, which has aluminium in its structure. No aluminium chlorohydrate." },
+        { "@type": "PropertyValue", "name": "Who it suits", "value": "Men and women, everyday use, sensitive skin" },
+        { "@type": "PropertyValue", "name": "How to use", "value": "Two or three sprays on clean, dry underarms. Let it dry. One bottle lasts about a month of daily use." }
+      ],
+      "hasVariant": [
+        {%- for variant in product.variants -%}
+          {%- liquid
+            assign pack = variant.title | split: '-' | first | strip | times: 1
+            if pack < 1
+              assign pack = 1
+            endif
+            assign total_ml = pack | times: bottle_ml
+            assign per_ml = variant.price | divided_by: 100.0 | divided_by: total_ml | round: 2
+            if pack == 1
+              assign size_text = bottle_ml | append: ' ml'
+            else
+              assign size_text = pack | append: ' × ' | append: bottle_ml | append: ' ml (' | append: total_ml | append: ' ml)'
+            endif
+            assign variant_image = variant.featured_image | default: product.featured_image
+          -%}
+          {
+            "@type": "Product",
+            "@id": {{ variant.url | append: '#variant' | json }},
+            "name": {{ product.title | append: ' - ' | append: variant.title | json }},
+            "sku": {{ variant.sku | json }},
+            "inProductGroupWithID": {{ product.id | json }},
+            {%- if variant_image %}
+            "image": {{ variant_image | image_url: width: 1920 | prepend: 'https:' | json }},
+            {%- endif %}
+            "size": {{ size_text | json }},
+            "additionalProperty": [
+              { "@type": "PropertyValue", "name": "Bottles in pack", "value": {{ pack }} },
+              { "@type": "PropertyValue", "name": "Price per ml", "value": {{ per_ml }}, "unitText": {{ currency | append: ' per ml' | json }} }
+            ],
+            "offers": {
+              "@type": "Offer",
+              "@id": {{ variant.url | append: '#offer' | json }},
+              "url": {{ request.origin | append: variant.url | json }},
+              "price": {{ variant.price | divided_by: 100.0 | json }},
+              "priceCurrency": {{ currency | json }},
+              "availability": {% if variant.available %}"https://schema.org/InStock"{% else %}"https://schema.org/OutOfStock"{% endif %},
+              "itemCondition": "https://schema.org/NewCondition",
+              "seller": { "@id": {{ request.origin | append: '/#organization' | json }} },
+              "shippingDetails": {{ shipping_json }},
+              "hasMerchantReturnPolicy": {{ returns_json }},
+              "acceptedPaymentMethod": {{ payment_json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- else -%}
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+{%- endif -%}
