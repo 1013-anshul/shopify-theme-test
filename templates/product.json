@@ -81,7 +81,7 @@
           "settings": {
             "heading": "Shipping, payment and returns",
             "icon": "truck",
-            "content": "<p><strong>Shipping:</strong> Orders ship within 1–2 business days and are delivered in 4–7 days across India, with free shipping on every order.</p><p><strong>Payment:</strong> Pay by UPI or card at no extra charge, or choose cash on delivery and pay when it arrives (₹20 extra).</p><p><strong>Returns:</strong> We accept returns on unopened items only, within 7 days of delivery.</p>",
+            "content": "<p><strong>Shipping:</strong> Orders ship within 1–2 business days and are delivered in 4–7 days across India, with free shipping on every order.</p><p><strong>Payment:</strong> Pay by UPI or card at no extra charge, or choose cash on delivery and pay when it arrives, also at no extra charge.</p><p><strong>Returns:</strong> We accept returns on unopened items only, within 7 days of delivery.</p>",
             "page": ""
           }
         },
@@ -454,7 +454,7 @@
           "type": "faq_item",
           "settings": {
             "question": "Can I pay cash on delivery?",
-            "answer": "<p>Yes. Choose cash on delivery at checkout and pay when your order reaches you. Cash on delivery costs ₹20 extra. UPI and card payments have no extra charge, and delivery is free either way.</p>"
+            "answer": "<p>Yes. Choose cash on delivery at checkout and pay when your order reaches you. There is no extra charge for cash on delivery, and delivery is free either way.</p>"
           }
         },
         "faq_7": {

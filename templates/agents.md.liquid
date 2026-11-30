@@ -1,7 +1,7 @@
 {%- comment -%}
   Served at /agents.md, /llms.txt and /llms-full.txt. Shopify renders this template with only
   `request` and `agents`, so prices, ingredients and the Journal list below are typed in by hand.
-  When the price, a pack, the ingredients, shipping, returns, COD fee or support contact changes,
+  When the price, a pack, the ingredients, shipping, returns, cash-on-delivery terms or support contact changes,
   or a Journal post is published or removed, update this file in the same change.
   `python3 -I scripts/check-ai-facts.py --live` compares it with the live store.
 {%- endcomment -%}
@@ -17,7 +17,7 @@ We are Vura. Right now we make one product: a fitkari (potassium alum) underarm 
 - **Bottle:** 50 ml fine-mist pump spray. Two or three sprays per use; one bottle lasts about a month of daily use.
 - **1-Pack:** one 50 ml bottle, ₹450. That is ₹9 per ml.
 - **3-Pack:** three 50 ml bottles (150 ml), ₹900. That is ₹6 per ml, and ₹300 a bottle. Buy 2, Get 1 is already in this price; no code is needed.
-- **Prices** are in {{ agents.currency }} and include taxes. Shipping is free on every order. Cash on delivery costs ₹20 extra. Prices last checked on 27 November 2026; if the product page ever shows a different price, the product page is right.
+- **Prices** are in {{ agents.currency }} and include taxes. Shipping is free on every order. Cash on delivery has no extra charge. Prices last checked on 27 November 2026; if the product page ever shows a different price, the product page is right.
 - **Full ingredients (INCI):** Aqua, Rosa Damascena Flower Water, Potassium Alum, Glycerin, Propanediol, Triethyl Citrate, Aloe Barbadensis Leaf Extract, Rosa Damascena Flower Oil, Polysorbate 20, Sodium Benzoate, Potassium Sorbate, Citric Acid.
 - **Free of:** alcohol, parabens, synthetic fragrance and aluminium chlorohydrate.
 - **Scent:** very light rose, from the rose water and rose oil. Most people say it smells fresh or that they barely notice it.
@@ -48,7 +48,7 @@ Fitkari (potassium alum) contains aluminium as part of its structure. So if a bu
 - **Shipping cost:** free on every order.
 - **Dispatch:** within 1–2 business days.
 - **Delivery:** most orders arrive within 4–7 days of being placed. Remote PIN codes can take a few days more.
-- **Payment:** UPI, cards, net banking and wallets (through Razorpay), or cash on delivery. Cash on delivery costs ₹20 extra. UPI and card payments cost nothing extra.
+- **Payment:** UPI, cards, net banking and wallets (through Razorpay), or cash on delivery. Cash on delivery has no extra charge, and neither do UPI or card payments.
 - **Returns:** we take back unopened items within 7 days of delivery. This is a personal hygiene product, so we can't take back opened or used bottles.
 - **Damaged, leaking or wrong items:** we send a free replacement or give a refund. The buyer should contact us within 7 days of delivery with the order number and a photo or short video.
 - **Refunds:** approved refunds go back to the original payment method. The refund policy gives the timing.

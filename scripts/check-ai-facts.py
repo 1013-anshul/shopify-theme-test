@@ -31,7 +31,9 @@ STORE = "https://vuraskincare.in"
 UA = "Mozilla/5.0 (compatible; VuraFactCheck/1.0; +https://vuraskincare.in)"
 
 # Policy facts. If a policy changes, change it here, in the snippet and in agents.md together.
-COD_FEE = 20
+COD_FEE = 0      # cash on delivery has no extra charge (was ₹20 until Nov 2026)
+COD_TEXT = {"agents.md": "Cash on delivery has no extra charge",
+            "schema snippet": "Cash on delivery (no extra charge)"}
 RETURN_DAYS = 7
 HANDLING_DAYS = (1, 2)   # ships within 1-2 business days
 DELIVERY_DAYS = (4, 7)   # delivered in 4-7 days
@@ -113,8 +115,11 @@ def offline():
 
     # Policy numbers
     for label, text in (("agents.md", agents), ("schema snippet", snippet)):
-        if f"₹{COD_FEE} extra" not in text:
-            fail(f"{label}: COD fee '₹{COD_FEE} extra' not found")
+        want = f"₹{COD_FEE} extra" if COD_FEE else COD_TEXT[label]
+        if want not in text:
+            fail(f"{label}: COD wording '{want}' not found")
+        if not COD_FEE and re.search(r"(?i)(cash on delivery|\bcod\b)[^.]{0,40}₹\s*\d+\s*(extra|fee)", text):
+            fail(f"{label}: still mentions a COD fee")
     if f"within {RETURN_DAYS} days of delivery" not in agents:
         fail(f"agents.md: return window '{RETURN_DAYS} days of delivery' not found")
     if f'"merchantReturnDays": {RETURN_DAYS}' not in snippet:

@@ -5,7 +5,7 @@ The facts, from /policies/shipping-policy:
   - Shipping is free on every order (no threshold, no "calculated at checkout").
   - Orders ship within 1–2 business days.
   - Delivery takes 4–7 days.
-  - Cash on delivery is available for ₹20 extra (UPI and cards have no extra charge).
+  - Cash on delivery is available at no extra charge (since Nov 2026; it used to cost ₹20).
 
 Usage:
   python3 scripts/check-shipping-copy.py          # scan the theme files in this repo
@@ -34,9 +34,11 @@ RULES = [
      r'(dispatch|ship|process|pack|sent out|send out)\w*[^.]{0,40}\b(24|twenty[- ]four)\s*(hours|hrs|hr|h)\b'
      r'|\b(24|twenty[- ]four)[- ]?(hours?|hrs|hr|h)\s+(dispatch|shipping)'
      r'|(same|next)[- ]day (dispatch|shipping|delivery)'),
-    ('Cash on delivery costs ₹20 extra, no other amount',
-     r'(cash on delivery|\bcod\b)[^.]{0,60}?(₹|rs\.?)\s*(?!20\b)\d+'
-     r'|(₹|rs\.?)\s*(?!20\b)\d+\s*(cod|cash on delivery)\b'),
+    ('Cash on delivery has no extra charge (no COD fee of any amount)',
+     r'(cash on delivery|\bcod\b)[^.]{0,60}?(₹|rs\.?)\s*\d+\s*(extra|fee|charge|more)'
+     r'|(₹|rs\.?)\s*\d+\s*(extra |fee |charge )?(for |on )?(cod|cash on delivery)\b'
+     r'|(cash on delivery|\bcod\b)[^.]{0,40}?\bextra (₹|rs\.?)\s*\d+'
+     r'|(?<!no )(?<!no extra )\b(cod|cash on delivery) (fee|charge)s?\b'),
 ]
 DAY_RANGE = re.compile(r'\b(\d{1,2})\s*(?:–|—|-|to)\s*(\d{1,2})\s*(?:business\s+|working\s+)?days?\b', re.I)
 
