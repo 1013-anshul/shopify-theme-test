@@ -1,0 +1,44 @@
+{%- comment -%}
+  Google Ads tag (account 266-692-2162, tag AW-18504109030) and its Purchase conversion
+  "Purchase - Razorpay (Ads tag)".
+
+  On the Basic plan buyers never reach Shopify's order status page: Razorpay
+  Magic Checkout finishes the order in its own overlay and calls
+  window.onCompleteMagiCheckout(orderId, totalAmountInRupees, order). Razorpay's
+  dashboard has no Google Ads setting, so the conversion is sent from that hook.
+  Later snippets (google-customer-reviews, vura-live-checkout) wrap this handler
+  and call it first, so it must stay above them (it is rendered in <head>).
+{%- endcomment -%}
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18504109030"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'AW-18504109030');
+
+  (function () {
+    var previous = window.onCompleteMagiCheckout;
+
+    window.onCompleteMagiCheckout = function (orderId, amount, order) {
+      try {
+        if (typeof previous === 'function') previous.apply(this, arguments);
+      } catch (e) {}
+      // Razorpay calls this mid-flow; never let an error reach its code.
+      setTimeout(function () {
+        try {
+          order = order || {};
+          var value = Number(amount);
+          if (!isFinite(value)) value = Number(order.total_amount) || 0;
+          gtag('event', 'conversion', {
+            send_to: 'AW-18504109030/JK-7COfGssIdEOaXufdE',
+            value: value,
+            currency: 'INR',
+            transaction_id: String(order.id || orderId || ''),
+          });
+        } catch (e) {}
+      }, 0);
+    };
+  })();
+</script>
